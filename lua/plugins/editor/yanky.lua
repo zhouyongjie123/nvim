@@ -5,9 +5,14 @@ return {
 	lazy = false,
 	opts = function()
 		local yanky = require("yanky")
-		yanky.setup({
+		-- 禁用启动时/切窗口时对系统剪贴板的自动读取（同步 wl-paste 可能阻塞导致卡死）
+		yanky.init_history = function()
+			require("yanky.history").sync_with_numbered_registers()
+		end
+		-- 注意：opts 必须返回配置表，由 lazy.nvim 调用 setup；手动 setup 会被覆盖
+		return {
 			system_clipboard = {
-				sync_with_ring = not vim.env.SSH_CONNECTION,
+				sync_with_ring = false,
 			},
 			highlight = { timer = 150 },
 			picker = {
@@ -15,7 +20,7 @@ return {
 					action = nil, -- nil to use default put action
 				},
 			},
-		})
+		}
 	end,
 	keys = {
 		{
