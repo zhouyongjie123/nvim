@@ -140,6 +140,11 @@ require("config.keymaps.nvim-tree-keymaps").setup(map, opt)
 require("config.keymaps.code-keymaps").setup(map, opt)
 require("config.keymaps.yanky-keymaps").setup(map, opt)
 require("config.keymaps.go-run-keymaps").setup(map, opt)
+-- Java 的 Gradle/Maven 构建键位（全局的，不依赖 LSP 是否 attach）
+require("config.keymaps.java-build-keymaps").setup(map, opt)
+-- 注意：config/keymaps/java-code-keymaps.lua 不在这里 require。
+-- 它里面的键是 jdtls 专属的（整理 import、extract 重构、跑测试），
+-- 必须绑到 java buffer 上，所以在 plugins/lang/java/nvim-java.lua 的 LspAttach 里调用。
 
 -- 运行配置选择器
 require("config.run").setup()

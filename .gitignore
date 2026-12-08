@@ -1,0 +1,10 @@
+# 插件本体不提交（由 lazy.nvim 管理，lazy-lock.json 记录版本）
+snacks.nvim/
+
+# Neovim 运行时产物
+*.swp
+*.swo
+.DS_Store
+
+# jdtls / LSP 的本地缓存
+.luarc.json

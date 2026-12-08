@@ -20,6 +20,7 @@ return {
 			"vue",
 			"css",
 			"go",
+			"java", -- Java 语法高亮/缩进/折叠，jdtls 不管渲染这块
 			"git_config",
 			"gitcommit",
 			"git_rebase",
